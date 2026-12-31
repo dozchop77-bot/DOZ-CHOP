@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>DOZ CHOP | مركز نمو المبيعات</title>
+<style>
+:root{--navy:#101827;--gold:#d7a83e;--green:#16845b;--bg:#f3f5f8;--ink:#172033;--muted:#687386;--line:#e4e8ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#101827,#26364c);color:#fff;padding:24px max(16px,calc((100% - 1180px)/2));border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:26px}header p{margin:6px 0;color:#d2d9e4;font-size:13px}
+main{max-width:1180px;margin:auto;padding:18px}.notice{background:#fff7e5;border:1px solid #efdfb7;border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 14px}button,.btn{border:0;border-radius:9px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer;background:#e5e9f0;color:#263248;white-space:nowrap}
+nav button.active,.primary{background:var(--navy);color:white}.gold{background:var(--gold);color:#1b2230}.danger{background:#fae8e8;color:#9b2929}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:13px;min-width:0}.metric small{color:var(--muted)}.metric strong{display:block;font-size:25px;margin-top:5px}.muted{color:var(--muted);font-size:13px}
+h2{font-size:19px;margin:4px 0 13px}h3{font-size:16px;margin:0 0 12px}
+label{display:block;color:var(--muted);font-size:13px;margin:0 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #d8deea;border-radius:9px;background:white;font:inherit;color:var(--ink);min-width:0}textarea{min-height:75px}
+.field{margin-bottom:10px}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);background:#fafbfd}.tablewrap{overflow:auto}
+.hidden{display:none!important}.pill{border-radius:20px;background:#edf1f6;padding:4px 8px;font-size:12px}.good{background:#e2f4ec;color:#116444}.empty{text-align:center;color:var(--muted);padding:22px}
+.kpi{height:9px;background:#edf0f4;border-radius:10px;overflow:hidden}.kpi span{display:block;height:100%;background:var(--green)}
+.templates{white-space:pre-wrap;background:#f7f8fa;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:13px}
+.rowhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}header{padding:18px}.metric strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>DOZ CHOP — مركز نمو المبيعات</h1><p>YOUR STYLE. YOUR IDENTITY. | الزبائن • الموزعون • الحملات • الأرباح</p></header>
+<main>
+<div class="notice"><b>نسخة تجريبية محلية:</b> المعلومات كتتحفظ فهاد المتصفح والجهاز فقط. ما كاين لا نشر تلقائي لا رسائل تلقائية لا ربط مباشر مع Google Sheets. استعمل النسخ الاحتياطي بانتظام، وما تدخلش كلمات السر أو معلومات بنكية.</div>
+<nav id="nav">
+<button class="active" data-page="dashboard">لوحة النمو</button><button data-page="leads">الزبائن المحتملون</button><button data-page="partners">الموزعون</button><button data-page="campaigns">خطة الحملات</button><button data-page="calculator">حاسبة العرض</button><button data-page="messages">رسائل البيع</button><button data-page="backup">البيانات</button>
+</nav>
+<section id="dashboard">
+<h2>نظرة على محرك المبيعات</h2>
+<div class="grid">
+<div class="card metric"><small>الزبائن المحتملون</small><strong id="mLeads">0</strong></div>
+<div class="card metric"><small>زبائن مهتمون</small><strong id="mHot">0</strong></div>
+<div class="card metric"><small>الموزعون المسجلون</small><strong id="mPartners">0</strong></div>
+<div class="card metric"><small>طلبات البيع المسجلة</small><strong id="mSales">0</strong></div>
+</div>
+<div class="two">
+<div class="card"><h3>مسار تحويل المهتمين</h3><p class="muted">سجل كل شخص تواصل مع DOZ CHOP، وبدّل المرحلة حتى تعرف فين كتضيع فرص البيع.</p><div id="funnel"></div></div>
+<div class="card"><h3>أولويات العمل</h3><ol><li>جاوب بسرعة على الرسائل الجديدة.</li><li>أكد المنتج والثمن والتوصيل قبل تثبيت الطلب.</li><li>تابع المهتم اللي ما كملش الطلب.</li><li>سجل نتيجة كل منشور أو حملة.</li><li>ركز على المنتج اللي كيتباع فعلاً.</li></ol></div>
+</div>
+<div class="card"><h3>آخر المهتمين</h3><div class="tablewrap" id="recentLeads"></div></div>
+</section>
+<section id="leads" class="hidden">
+<div class="rowhead"><h2>إدارة الزبائن المحتملين</h2><button class="gold" id="leadCsv">تصدير CSV</button></div>
+<div class="card"><form id="leadForm"><div class="two">
+<div class="field"><label>اسم الزبون</label><input name="name" required></div><div class="field"><label>الهاتف / واتساب</label><input name="phone" inputmode="tel" required></div>
+<div class="field"><label>المدينة</label><input name="city" placeholder="الرباط، سلا، القنيطرة..."></div><div class="field"><label>المنتج المهتم به</label><select name="product"><option>عطر رجالي</option><option>عطر نسائي</option><option>معطر السيارة</option><option>عطر المنزل</option><option>مجموعة هدايا</option></select></div>
+<div class="field"><label>مصدر التعرف علينا</label><select name="source"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option><option>محل / توصية</option><option>أخرى</option></select></div><div class="field"><label>مرحلة البيع</label><select name="stage"><option>جديد</option><option>تم التواصل</option><option>مهتم</option><option>طلب مؤكد</option><option>تم التسليم</option><option>غير مهتم</option></select></div>
+<div class="field"><label>موعد المتابعة</label><input name="follow" type="date"></div><div class="field"><label>ملاحظات</label><input name="notes"></div>
+</div><div class="form-actions"><button class="primary">حفظ المهتم</button></div></form></div>
+<div class="card"><div class="tablewrap" id="leadsTable"></div></div>
+</section>
+<section id="partners" class="hidden">
+<h2>الموزعون والشركاء</h2>
+<div class="card"><p class="muted">سجل الموزعين واتفق معهم على العمولة كتابةً قبل البيع. العمولة هنا تقديرية وتتطلب تأكيد الطلب وتسليمه.</p>
+<form id="partnerForm"><div class="two">
+<div class="field"><label>اسم الموزع / المحل</label><input name="name" required></div><div class="field"><label>الهاتف</label><input name="phone" required inputmode="tel"></div>
+<div class="field"><label>المدينة</label><input name="city"></div><div class="field"><label>نوع الشراكة</label><select name="kind"><option>موزع</option><option>محل</option><option>مسوق بالعمولة</option></select></div>
+<div class="field"><label>نسبة العمولة %</label><input name="rate" type="number" min="0" max="100" step=".5" value="10"></div><div class="field"><label>الحالة</label><select name="status"><option>مرشح</option><option>تم التواصل</option><option>شريك نشيط</option><option>متوقف</option></select></div>
+</div><button class="primary">إضافة شريك</button></form></div>
+<div class="card"><div class="tablewrap" id="partnersTable"></div></div>
+<div class="card"><h3>تسجيل عملية بيع عبر موزع</h3><form id="commissionForm"><div class="two">
+<div class="field"><label>الموزع</label><select name="partner" id="partnerSelect"></select></div><div class="field"><label>قيمة البيع (DH)</label><input name="amount" type="number" min="0" step=".01" required></div>
+<div class="field"><label>حالة العملية</label><select name="status"><option>في الانتظار</option><option>تم التسليم</option><option>ملغاة</option></select></div><div class="field"><label>تاريخ العملية</label><input name="date" type="date" required></div>
+</div><button class="primary">تسجيل العمولة</button></form><div class="tablewrap" id="commissionsTable"></div></div>
+</section>
+<section id="campaigns" class="hidden">
+<div class="rowhead"><h2>مخطط الحملات والمحتوى</h2><button class="gold" id="campaignCsv">تصدير CSV</button></div>
+<div class="card"><p class="muted">جهز المحتوى وسجل النتائج. هاد المخطط لا ينشر ولا يمول الإعلانات؛ التنفيذ يبقى بموافقتك.</p><form id="campaignForm"><div class="two">
+<div class="field"><label>اسم الحملة / الفكرة</label><input name="name" required placeholder="مثلاً: عطر رجالي — أناقة يومية"></div><div class="field"><label>المنتج</label><select name="product"><option>عطر رجالي</option><option>عطر نسائي</option><option>معطر السيارة</option><option>عطر المنزل</option><option>مجموعة هدايا</option></select></div>
+<div class="field"><label>المنصة</label><select name="platform"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option></select></div><div class="field"><label>تاريخ مخطط</label><input name="date" type="date"></div>
+<div class="field"><label>الهدف</label><select name="goal"><option>رسائل واتساب</option><option>طلبات شراء</option><option>التعريف بالمنتج</option><option>استقطاب موزعين</option></select></div><div class="field"><label>الحالة</label><select name="status"><option>فكرة</option><option>جاهز للمراجعة</option><option>تمت الموافقة</option><option>نُشر</option><option>مكتمل</option></select></div>
+<div class="field"><label>عدد الرسائل / العملاء</label><input name="leads" type="number" min="0" value="0"></div><div class="field"><label>عدد الطلبات الناتجة</label><input name="orders" type="number" min="0" value="0"></div>
+</div><button class="primary">حفظ الحملة</button></form></div>
+<div class="card"><div class="tablewrap" id="campaignsTable"></div></div>
+</section>
+<section id="calculator" class="hidden">
+<h2>حاسبة هامش الربح والعروض</h2>
+<div class="card"><p class="muted">دخل التكلفة الحقيقية قبل اختيار الثمن. لا تعتمد على الثمن المقترح حتى تتأكد من المورد والتغليف والتوصيل والعمولات.</p>
+<div class="two">
+<div class="field"><label>تكلفة العطر / الوحدة (DH)</label><input id="cost" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>التغليف والوحدة الإضافية (DH)</label><input id="pack" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>ثمن البيع للزبون (DH)</label><input id="price" type="number" min="0" step=".01" value="49"></div>
+<div class="field"><label>عمولة / مصاريف البيع (DH)</label><input id="fee" type="number" min="0" step=".01" value="0"></div>
+</div><button class="primary" id="calc">احسب الهامش</button><div class="grid" style="margin-top:14px">
+<div class="card metric"><small>التكلفة الكاملة</small><strong id="outCost">0 DH</strong></div><div class="card metric"><small>الربح قبل المصاريف العامة</small><strong id="outProfit">0 DH</strong></div><div class="card metric"><small>هامش الربح</small><strong id="outMargin">0%</strong></div><div class="card metric"><small>ثمن التعادل</small><strong id="outBreak">0 DH</strong></div>
+</div><p class="muted" id="calcNote">الحساب تقريبي لكل وحدة، ولا يشمل الضرائب أو مصاريف عامة غير مدخلة.</p></div>
+</section>
+<section id="messages" class="hidden">
+<h2>رسائل جاهزة لتحويل الاهتمام إلى طلب</h2>
+<div class="card"><h3>الرد الأول على زبون مهتم</h3><div class="templates" id="msg1">مرحبا بك في DOZ CHOP 🌟
+شكراً على اهتمامك بمنتجاتنا.
+شنو المنتج اللي بغيتي تعرف عليه أكثر: عطر رجالي، عطر نسائي، ولا معطر السيارة؟
+نرسل لك التفاصيل والثمن والتوصيل حسب المدينة.</div><button class="primary copy" data-copy="msg1">نسخ الرسالة</button></div>
+<div class="card"><h3>تأكيد الطلب</h3><div class="templates" id="msg2">مرحبا، شكراً على اختيار DOZ CHOP.
+باش نأكدوا الطلب، عافاك أكد لينا:
+الاسم:
+المدينة والعنوان:
+المنتج والكمية:
+رقم الهاتف:
+غادي نراجعو معك المجموع وثمن التوصيل قبل الإرسال.</div><button class="primary copy" data-copy="msg2">نسخ الرسالة</button></div>
+<div class="card"><h3>التواصل مع محل أو موزع</h3><div class="templates" id="msg3">السلام عليكم، نحن DOZ CHOP علامة متخصصة في العطور ومعطرات السيارات والمنزل.
+كنبحثو على محلات وموزعين للتعاون التجاري بأثمنة وشروط واضحة حسب الكمية.
+إلا كان عندكم اهتمام، نقدروا نتواصلوا لتبادل التفاصيل والمنتجات المتوفرة.</div><button class="primary copy" data-copy="msg3">نسخ الرسالة</button></div>
+<div class="card"><h3>متابعة زبون لم يكمل الطلب</h3><div class="templates" id="msg4">مرحبا، كنرجعو نتواصلو معك بخصوص اهتمامك بمنتجات DOZ CHOP.
+إلا باقي مهتم، مرحبا نجاوبوك على أي سؤال ونوضحوا الثمن والتوصيل قبل تأكيد الطلب.</div><button class="primary copy" data-copy="msg4">نسخ الرسالة</button></div>
+<p class="muted">النسخ لا يرسل الرسائل. راجع النص وعدّله قبل إرساله بنفسك.</p>
+</section>
+<section id="backup" class="hidden">
+<h2>حماية بيانات العمل</h2><div class="card"><p class="muted">صدّر نسخة احتياطية واحتفظ بها في مكان آمن. الاستيراد يعوض بيانات هاد الصفحة الحالية.</p><div class="form-actions"><button class="primary" id="export">تحميل نسخة JSON</button><label class="btn" for="import">استيراد نسخة JSON</label><input id="import" type="file" accept=".json,application/json" hidden></div><button class="danger" id="clear" style="margin-top:14px">مسح جميع بيانات هاد الصفحة</button></div>
+</section>
+<footer class="muted" style="text-align:center;padding:20px">DOZ CHOP • Sales Growth Center • نسخة تجريبية 1.0</footer>
+</main>
+<script>
+const KEY='dozchop_growth_v1';
+const blank=()=>({leads:[],partners:[],commissions:[],campaigns:[]});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||blank()}catch{db=blank()}
+const $=id=>document.getElementById(id),money=n=>(Number(n)||0).toLocaleString('fr-MA',{maximumFractionDigits:2})+' DH';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function tbl(head,rows){return rows.length?'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<div class="empty">مازال ما تسجلات حتى معلومة</div>'}
+function render(){
+$('mLeads').textContent=db.leads.length;$('mHot').textContent=db.leads.filter(x=>x.stage==='مهتم').length;$('mPartners').textContent=db.partners.length;$('mSales').textContent=db.leads.filter(x=>x.stage==='طلب مؤكد'||x.stage==='تم التسليم').length;
+const stages=['جديد','تم التواصل','مهتم','طلب مؤكد','تم التسليم','غير مهتم'];$('funnel').innerHTML=stages.map(s=>{let n=db.leads.filter(x=>x.stage===s).length,p=db.leads.length?Math.round(n/db.leads.length*100):0;return '<p style="display:flex;justify-content:space-between;margin:9px 0"><b>'+s+'</b><span>'+n+'</span></p><div class="kpi"><span style="width:'+p+'%"></span></div>'}).join('');
+$('recentLeads').innerHTML=tbl(['الاسم','المنتج','المدينة','المرحلة'],db.leads.slice(-5).reverse().map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.product)+'</td><td>'+esc(x.city)+'</td><td><span class="pill">'+esc(x.stage)+'</span></td></tr>'));
+$('leadsTable').innerHTML=tbl(['الاسم','الهاتف','المدينة','المنتج','المصدر','المتابعة','المرحلة','إجراء'],db.leads.slice().reverse().map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+esc(x.city)+'</td><td>'+esc(x.product)+'</td><td>'+esc(x.source)+'</td><td>'+esc(x.follow)+'</td><td><select onchange="stageLead('+x.id+',this.value)">'+stages.map(s=>'<option '+(x.stage===s?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td><button class="danger" onclick="deleteLead('+x.id+')">حذف</button></td></tr>'));
+$('partnersTable').innerHTML=tbl(['الاسم','الهاتف','المدينة','النوع','العمولة','الحالة'],db.partners.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+esc(x.city)+'</td><td>'+esc(x.kind)+'</td><td>'+x.rate+'%</td><td>'+esc(x.status)+'</td></tr>'));
+$('partnerSelect').innerHTML=db.partners.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');
+$('commissionsTable').innerHTML=tbl(['الموزع','قيمة البيع','العمولة','الحالة','التاريخ'],db.commissions.slice().reverse().map(x=>{let p=db.partners.find(y=>y.id===x.partner);return '<tr><td>'+esc(p?.name||'محذوف')+'</td><td>'+money(x.amount)+'</td><td>'+money(x.commission)+'</td><td>'+esc(x.status)+'</td><td>'+esc(x.date)+'</td></tr>'}));
+$('campaignsTable').innerHTML=tbl(['الحملة','المنتج','المنصة','التاريخ','الهدف','الرسائل','الطلبات','الحالة'],db.campaigns.slice().reverse().map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.product)+'</td><td>'+esc(x.platform)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.goal)+'</td><td>'+x.leads+'</td><td>'+x.orders+'</td><td>'+esc(x.status)+'</td></tr>'));
+}
+window.stageLead=(id,s)=>{let x=db.leads.find(x=>x.id===id);if(x)x.stage=s;save()};
+window.deleteLead=id=>{if(confirm('واش متأكد من حذف هاد المهتم؟')){db.leads=db.leads.filter(x=>x.id!==id);save()}};
+$('nav').onclick=e=>{let b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.page))};
+$('leadForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.leads.push({id:Date.now(),name:f.get('name'),phone:f.get('phone'),city:f.get('city'),product:f.get('product'),source:f.get('source'),stage:f.get('stage'),follow:f.get('follow'),notes:f.get('notes'),created:new Date().toISOString()});save();e.target.reset()};
+$('partnerForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.partners.push({id:Date.now(),name:f.get('name'),phone:f.get('phone'),city:f.get('city'),kind:f.get('kind'),rate:Number(f.get('rate')),status:f.get('status')});save();e.target.reset()};
+$('commissionForm').onsubmit=e=>{e.preventDefault();if(!db.partners.length){alert('زيد موزع أولاً');return}let f=new FormData(e.target),p=db.partners.find(x=>x.id===Number(f.get('partner')));if(!p)return;let amount=Number(f.get('amount'));db.commissions.push({partner:p.id,amount,commission:f.get('status')==='تم التسليم'?amount*p.rate/100:0,status:f.get('status'),date:f.get('date')});save();e.target.reset()};
+$('campaignForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.campaigns.push({name:f.get('name'),product:f.get('product'),platform:f.get('platform'),date:f.get('date'),goal:f.get('goal'),status:f.get('status'),leads:Number(f.get('leads')),orders:Number(f.get('orders'))});save();e.target.reset()};
+$('calc').onclick=()=>{let c=+$('cost').value||0,p=+$('pack').value||0,v=+$('price').value||0,f=+$('fee').value||0,total=c+p+f,profit=v-total;$('outCost').textContent=money(total);$('outProfit').textContent=money(profit);$('outMargin').textContent=(v?((profit/v)*100).toFixed(1):'0')+'%';$('outBreak').textContent=money(total);$('calcNote').textContent=profit<0?'تنبيه: الثمن الحالي أقل من التكلفة المدخلة.':'الربح محسوب قبل المصاريف العامة والضرائب وأي تكاليف غير مدخلة.'};
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{let t=$(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='تم النسخ';setTimeout(()=>b.textContent='نسخ الرسالة',1500)}catch{alert(t)}});
+function csv(rows,name){let text='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');let a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('leadCsv').onclick=()=>csv([['الاسم','الهاتف','المدينة','المنتج','المصدر','المرحلة','المتابعة'],...db.leads.map(x=>[x.name,x.phone,x.city,x.product,x.source,x.stage,x.follow])],'DOZ-CHOP-leads.csv');
+$('campaignCsv').onclick=()=>csv([['الحملة','المنتج','المنصة','التاريخ','الهدف','الرسائل','الطلبات','الحالة'],...db.campaigns.map(x=>[x.name,x.product,x.platform,x.date,x.goal,x.leads,x.orders,x.status])],'DOZ-CHOP-campaigns.csv');
+$('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='DOZ-CHOP-growth-backup.json';a.click();URL.revokeObjectURL(u)};
+$('import').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.leads)||!Array.isArray(x.partners)||!Array.isArray(x.commissions)||!Array.isArray(x.campaigns))throw 0;if(confirm('استيراد البيانات وتعويض الحالية؟')){db=x;save()}}catch{alert('الملف غير صالح')}e.target.value=''};
+$('clear').onclick=()=>{if(confirm('تحذير: غادي تتمسح جميع بيانات مركز النمو من هاد المتصفح. واش متأكد؟')){db=blank();save()}};
+render();
+</script>
+</body></html>
