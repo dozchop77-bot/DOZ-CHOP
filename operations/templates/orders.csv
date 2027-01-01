@@ -1,0 +1,1 @@
+order_id,created_at,customer_name,phone,city,address,product_code,product_name,quantity,unit_price_mad,delivery_fee_mad,discount_mad,order_total_mad,source,status,confirmed_at,shipped_at,delivered_at,cancel_reason,tracking_number,notes
